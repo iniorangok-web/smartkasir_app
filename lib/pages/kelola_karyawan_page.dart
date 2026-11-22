@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -53,9 +52,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          'Kasir aktif giliran saat ini: "${staf.namaKaryawan}"',
-        ),
+        content: Text('Kasir aktif giliran saat ini: "${staf.namaKaryawan}"'),
         backgroundColor: const Color(0xFFF48FB1),
         behavior: SnackBarBehavior.floating,
       ),
@@ -82,9 +79,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Row(
           children: [
             Icon(Icons.warning_amber_rounded, color: Colors.red),
@@ -100,15 +95,10 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text(
-              'Batal',
-              style: TextStyle(color: Colors.grey),
-            ),
+            child: const Text('Batal', style: TextStyle(color: Colors.grey)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-            ),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () async {
               Navigator.pop(ctx);
               await DatabaseHelper.instance.deleteKaryawan(staf.id!);
@@ -126,10 +116,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
 
               _muatData();
             },
-            child: const Text(
-              'Hapus',
-              style: TextStyle(color: Colors.white),
-            ),
+            child: const Text('Hapus', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -147,6 +134,9 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
     } else if (peran == 'Admin') {
       bg = Colors.blue.shade100;
       fg = Colors.blue.shade900;
+    } else if (peran == 'Supervisor') {
+      bg = Colors.purple.shade100;
+      fg = Colors.purple.shade900;
     } else {
       bg = Colors.green.shade100;
       fg = Colors.green.shade900;
@@ -160,11 +150,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
       ),
       child: Text(
         peran,
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.bold,
-          color: fg,
-        ),
+        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: fg),
       ),
     );
   }
@@ -176,10 +162,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
       appBar: AppBar(
         title: const Text(
           'Kelola Karyawan & Kasir',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: const Color(0xFFF48FB1),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -192,10 +175,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [
-                  Color(0xFFF48FB1),
-                  Color(0xFFFFB6C8),
-                ],
+                colors: [Color(0xFFF48FB1), Color(0xFFFFB6C8)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -255,9 +235,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(
-                    child: CircularProgressIndicator(
-                      color: Color(0xFFF48FB1),
-                    ),
+                    child: CircularProgressIndicator(color: Color(0xFFF48FB1)),
                   );
                 }
 
@@ -319,9 +297,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
                             staf.namaKaryawan.isNotEmpty
                                 ? staf.namaKaryawan[0].toUpperCase()
                                 : '?',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                         ),
                         title: Row(
@@ -393,8 +369,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
                                 color: Colors.red,
                               ),
                               tooltip: 'Hapus Staf',
-                              onPressed: () =>
-                                  _konfirmasiHapusKaryawan(staf),
+                              onPressed: () => _konfirmasiHapusKaryawan(staf),
                             ),
                           ],
                         ),
@@ -411,9 +386,7 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
         onPressed: () async {
           final refresh = await Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (context) => const FormKaryawanPage(),
-            ),
+            MaterialPageRoute(builder: (context) => const FormKaryawanPage()),
           );
 
           if (refresh == true) _muatData();

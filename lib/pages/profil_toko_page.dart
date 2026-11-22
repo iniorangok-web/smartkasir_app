@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'kelola_karyawan_page.dart';
+import 'kelola_pelanggan_page.dart';
 
 // Halaman Pengaturan Profil Toko & Footer Struk Kasir
 class ProfilTokoPage extends StatefulWidget {
@@ -44,15 +44,16 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
   Future<void> _muatProfilToko() async {
     final prefs = await SharedPreferences.getInstance();
 
+    if (!mounted) return;
+
     setState(() {
       _namaTokoController.text =
           prefs.getString('nama_toko') ?? 'SmartKasir Poliban';
-      _alamatController.text = prefs.getString('alamat_toko') ??
+      _alamatController.text =
+          prefs.getString('alamat_toko') ??
           'Jl. Brigjend H. Hasan Basry, Banjarmasin';
-      _noWaController.text =
-          prefs.getString('no_wa') ?? '081234567890';
-      _footerController.text = prefs.getString('footer_struk') ??
-          'Terima Kasih Atas Kunjungan Anda! Barang yang sudah dibeli tidak dapat ditukar.';
+      _noWaController.text = prefs.getString('no_wa') ?? '081234567890';
+      _footerController.text = prefs.getString('footer_struk') ?? 'Terima Kasih Atas Kunjungan Anda! Barang yang sudah dibeli tidak dapat ditukar.';
       _activeCashierName =
           prefs.getString('active_cashier_name') ?? 'Belum Ditentukan';
     });
@@ -68,9 +69,10 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
     await prefs.setString('no_wa', _noWaController.text.trim());
     await prefs.setString('footer_struk', _footerController.text.trim());
 
+    if (!mounted) return;
+
     setState(() => _sedangMenyimpan = false);
 
-    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: const Text('Identitas toko berhasil diperbarui!'),
@@ -87,10 +89,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
       appBar: AppBar(
         title: const Text(
           'Profil & Pengaturan Toko',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: const Color(0xFFF48FB1),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -106,9 +105,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: const Color(0xFFFFD6E2),
-                ),
+                border: Border.all(color: const Color(0xFFFFD6E2)),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.05),
@@ -156,27 +153,68 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                       await Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) =>
-                              const KelolaKaryawanPage(),
+                          builder: (context) => const KelolaKaryawanPage(),
                         ),
                       );
+                      if (!mounted) return;
                       _muatProfilToko();
                     },
                     style: OutlinedButton.styleFrom(
                       foregroundColor: const Color(0xFFC75B80),
-                      side: const BorderSide(
-                        color: Color(0xFFF48FB1),
-                      ),
+                      side: const BorderSide(color: Color(0xFFF48FB1)),
                     ),
-                    icon: const Icon(
-                      Icons.people_outline,
-                      size: 16,
-                    ),
+                    icon: const Icon(Icons.people_outline, size: 16),
                     label: const Text('Kelola'),
                   ),
                 ],
               ),
             ),
+
+            const SizedBox(height: 20),
+
+            // MENU DATA PELANGGAN & LOKASI GPS
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: const Color(0xFFFFD6E2)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Color(0xFFFFE4EC),
+                  child: Icon(Icons.location_on, color: Color(0xFFC75B80)),
+                ),
+                title: const Text(
+                  'Data Pelanggan & Lokasi GPS',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                ),
+                subtitle: const Text(
+                  'Kelola data member dan lokasi pelanggan',
+                  style: TextStyle(fontSize: 12),
+                ),
+                trailing: const Icon(
+                  Icons.arrow_forward_ios,
+                  size: 16,
+                  color: Color(0xFFC75B80),
+                ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const KelolaPelangganPage(),
+                    ),
+                  );
+                },
+              ),
+            ),
+
             const SizedBox(height: 20),
 
             // FORM IDENTITAS USAHA (SHAREDPREFERENCES)
@@ -256,8 +294,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
 
             // TOMBOL SIMPAN PENGATURAN
             ElevatedButton.icon(
-              onPressed:
-                  _sedangMenyimpan ? null : _simpanProfilToko,
+              onPressed: _sedangMenyimpan ? null : _simpanProfilToko,
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFF48FB1),
                 foregroundColor: Colors.white,

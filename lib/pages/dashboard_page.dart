@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../models/produk.dart';
 import '../helpers/database_helper.dart';
 import 'form_produk_page.dart';
+import 'kelola_pelanggan_page.dart';
 
 // ==========================================
 // HALAMAN DASHBOARD SMARTKASIR
@@ -399,6 +400,19 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   // ==========================================
+  // NAVIGASI KELOLA PELANGGAN
+  // ==========================================
+
+  void _bukaKelolaPelanggan() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const KelolaPelangganPage(),
+      ),
+    );
+  }
+
+  // ==========================================
   // TAMPILAN UTAMA DASHBOARD
   // ==========================================
 
@@ -589,7 +603,33 @@ class _DashboardPageState extends State<DashboardPage> {
           const SizedBox(height: 12),
 
           // ==================================
-          // 3. FILTER KATEGORI
+          // 3. TOMBOL KELOLA PELANGGAN
+          // ==================================
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: _bukaKelolaPelanggan,
+                icon: const Icon(Icons.people_alt_outlined),
+                label: const Text('Kelola Pelanggan'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: pinkUtama,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          // ==================================
+          // 4. FILTER KATEGORI
           // ==================================
 
           SizedBox(
@@ -643,7 +683,7 @@ class _DashboardPageState extends State<DashboardPage> {
           const SizedBox(height: 12),
 
           // ==================================
-          // 4. KATALOG FUTUREBUILDER SQLITE
+          // 5. KATALOG FUTUREBUILDER SQLITE
           // ==================================
 
           Expanded(
@@ -732,7 +772,7 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
 
       // ==================================
-      // 5. FLOATING ACTION BUTTON
+      // 6. FLOATING ACTION BUTTON
       // ==================================
 
       floatingActionButton: FloatingActionButton(
