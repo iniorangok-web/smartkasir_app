@@ -1,9 +1,11 @@
 
 import 'package:flutter/material.dart';
 import 'dashboard_page.dart';
+import 'transaksi_pos_page.dart';
+import 'riwayat_transaksi_page.dart';
 import 'profil_toko_page.dart';
 
-// Komponen/Widget MainNavigationPage turunan StatefulWidget: Mengelola status tab menu yang aktif
+// Komponen MainNavigationPage untuk mengelola navigasi menu aplikasi
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
 
@@ -11,34 +13,23 @@ class MainNavigationPage extends StatefulWidget {
   State<MainNavigationPage> createState() => _MainNavigationPageState();
 }
 
-// Kelas pengelola state dan logika navigasi bawah aplikasi SmartKasir
+// Kelas pengelola state dan navigasi bawah SmartKasir
 class _MainNavigationPageState extends State<MainNavigationPage> {
-  // --- DEKLARASI VARIABEL STATE NAVIGASI ---
+  // Indeks tab menu yang sedang aktif
   int _currentIndex = 0;
 
-  // Daftar layar halaman menu operasional kasir
+  // Daftar halaman operasional aplikasi SmartKasir
   final List<Widget> _pages = [
     const DashboardPage(),
-    const Center(
-      child: Text(
-        'Menu 2: Transaksi Kasir POS (Modul M14)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
-    const Center(
-      child: Text(
-        'Menu 3: Riwayat Penjualan & Laporan (Modul M12)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
-    // Indeks 3: Halaman Profil Toko dan Kelola Karyawan
+    const TransaksiPosPage(),
+    const RiwayatTransaksiPage(),
     const ProfilTokoPage(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Menampilkan halaman sesuai indeks tab yang aktif
+      // Menampilkan halaman sesuai tab yang dipilih
       body: _pages[_currentIndex],
 
       // Bilah navigasi bawah
@@ -46,7 +37,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.08),
+              color: Colors.black.withValues(alpha: 0.08),
               blurRadius: 10,
               offset: const Offset(0, -2),
             ),
